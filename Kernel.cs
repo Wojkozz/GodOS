@@ -11,7 +11,7 @@ namespace GodOS
     public class Kernel : Sys.Kernel
     {
         public static string Ascii_Logo = "  /$$$$$$                  /$$  /$$$$$$   /$$$$$$ \r\n /$$__  $$                | $$ /$$__  $$ /$$__  $$\r\n| $$  \\__/  /$$$$$$   /$$$$$$$| $$  \\ $$| $$  \\__/\r\n| $$ /$$$$ /$$__  $$ /$$__  $$| $$  | $$|  $$$$$$ \r\n| $$|_  $$| $$  \\ $$| $$  | $$| $$  | $$ \\____  $$\r\n| $$  \\ $$| $$  | $$| $$  | $$| $$  | $$ /$$  \\ $$\r\n|  $$$$$$/|  $$$$$$/|  $$$$$$$|  $$$$$$/|  $$$$$$/\r\n \\______/  \\______/  \\_______/ \\______/  \\______/ \r\n                                                  \r\n                                                  \r\n                                                  ";
-        public static string Version = "0.0.1";
+        public static string Version = "0.0.2";
         public static string Path = @"0:\";
         public static CosmosVFS fs;
         protected override void BeforeRun()

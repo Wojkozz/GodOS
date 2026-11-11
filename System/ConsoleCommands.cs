@@ -16,11 +16,11 @@ namespace GodOS.System
             if (words.Length > 0)
             {
 
-                
+
 
                 if (words[0] == "help")
                 {
-                    Console.ForegroundColor = ConsoleColor.Magenta;
+                    Console.ForegroundColor = ConsoleColor.Gray;
                     Console.WriteLine(WriteMessage.CenterText("Avaible Commands:"));
                     Console.WriteLine(WriteMessage.CenterText("help - displays available commands"));
                     Console.WriteLine(WriteMessage.CenterText("info - displays information"));
@@ -30,6 +30,8 @@ namespace GodOS.System
                     Console.WriteLine(WriteMessage.CenterText("diskformat - formats the disk"));
                     Console.WriteLine(WriteMessage.CenterText("echo - creates text file [echo {text}>{file name with the extension}]"));
                     Console.WriteLine(WriteMessage.CenterText("openfile - opens a file [openfile file.txt]"));
+                    Console.WriteLine(WriteMessage.CenterText("dir - displays the contents of the current directory"));
+                    Console.WriteLine(WriteMessage.CenterText("exit - exits the operating system"));
                     Console.ForegroundColor = ConsoleColor.White;
                 }
                 else if (words[0] == "diskformat")
@@ -39,7 +41,7 @@ namespace GodOS.System
                         Kernel.fs.Disks[0].DeletePartition(0);
                     }
                     Kernel.fs.Disks[0].Clear();
-                    Kernel.fs.Disks[0].CreatePartition((int)(Kernel.fs.Disks[0].Size/(1024*1024)));
+                    Kernel.fs.Disks[0].CreatePartition((int)(Kernel.fs.Disks[0].Size / (1024 * 1024)));
                     Kernel.fs.Disks[0].FormatPartition(0, "FAT32", true);
                     WriteMessage.WriteOk("Success!");
                     WriteMessage.WriteWarning("GodOS will reboot in 5 seconds");
@@ -89,7 +91,7 @@ namespace GodOS.System
                     if (words.Length > 1)
                     {
                         string wholestring = "";
-                        
+
                         for (int i = 1; i < words.Length; i++)
                         {
                             wholestring += words[i] + " ";
@@ -117,7 +119,7 @@ namespace GodOS.System
                 else if (words[0] == "openfile")
                 {
                     if (words.Length > 1)
-                    {   
+                    {
                         string path = words[1];
                         if (!path.Contains(@"\"))
                         {
@@ -146,14 +148,33 @@ namespace GodOS.System
                         }
                     }
                 }
+                else if (words[0] == "exit")
+                {
+                    WriteMessage.WriteWarning("Are you sure you want to exit? (y/n)");
+                    string areusure = Console.ReadLine();
+                    if (areusure == "y")
+                    {
+                        WriteMessage.WriteWarning("GodOS will shutdown in 5 seconds");
+                        Thread.Sleep(5000);
+                        Cosmos.System.Power.Shutdown();
+                    }
+                    else if (areusure == "n")
+                    {
+                        WriteMessage.WriteInfo("Exit canceled.");
+                    }
+                    else
+                    {
+                        WriteMessage.WriteError("Invalid input! (y/n)");
+                    }
 
 
 
+                }
+                else
+                {
+                    WriteMessage.WriteError("Type some command pls! (helping command -> help)");
+                }
             }
-            else
-            {
-                WriteMessage.WriteError("Type some command pls! (helping command -> help)");
-            }   
         }
     }
 }
