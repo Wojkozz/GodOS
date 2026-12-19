@@ -1,0 +1,78 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\Wojtek\\Programowanie\\C#\\GodOS\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{22E69013-55C9-5FAC-B871-15175C1843B0}|GodOS.csproj|d:\\wojtek\\programowanie\\c#\\godos\\system\\writemessage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{22E69013-55C9-5FAC-B871-15175C1843B0}|GodOS.csproj|solutionrelative:system\\writemessage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{22E69013-55C9-5FAC-B871-15175C1843B0}|GodOS.csproj|d:\\wojtek\\programowanie\\c#\\godos\\system\\consolecommands.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{22E69013-55C9-5FAC-B871-15175C1843B0}|GodOS.csproj|solutionrelative:system\\consolecommands.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{22E69013-55C9-5FAC-B871-15175C1843B0}|GodOS.csproj|d:\\wojtek\\programowanie\\c#\\godos\\kernel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{22E69013-55C9-5FAC-B871-15175C1843B0}|GodOS.csproj|solutionrelative:kernel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "WriteMessage.cs",
+              "DocumentMoniker": "D:\\Wojtek\\Programowanie\\C#\\GodOS\\System\\WriteMessage.cs",
+              "RelativeDocumentMoniker": "System\\WriteMessage.cs",
+              "ToolTip": "D:\\Wojtek\\Programowanie\\C#\\GodOS\\System\\WriteMessage.cs",
+              "RelativeToolTip": "System\\WriteMessage.cs",
+              "ViewState": "AgIAABUAAAAAAAAAAAAAADAAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-19T15:08:00.698Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Kernel.cs",
+              "DocumentMoniker": "D:\\Wojtek\\Programowanie\\C#\\GodOS\\Kernel.cs",
+              "RelativeDocumentMoniker": "Kernel.cs",
+              "ToolTip": "D:\\Wojtek\\Programowanie\\C#\\GodOS\\Kernel.cs",
+              "RelativeToolTip": "Kernel.cs",
+              "ViewState": "AgIAAB4AAAAAAAAAAAAgwDQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-18T21:59:40.687Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "ConsoleCommands.cs",
+              "DocumentMoniker": "D:\\Wojtek\\Programowanie\\C#\\GodOS\\System\\ConsoleCommands.cs",
+              "RelativeDocumentMoniker": "System\\ConsoleCommands.cs",
+              "ToolTip": "D:\\Wojtek\\Programowanie\\C#\\GodOS\\System\\ConsoleCommands.cs",
+              "RelativeToolTip": "System\\ConsoleCommands.cs",
+              "ViewState": "AgIAAC4AAAAAAAAAAAAgwEoAAAAVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-19T14:45:13.227Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

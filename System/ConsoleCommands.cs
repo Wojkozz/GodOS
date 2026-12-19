@@ -5,19 +5,42 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.IO;
+using Sys = Cosmos.Kernel.System;
+using Cosmos.Kernel.HAL.Devices.Storage;
+using Cosmos.Kernel.System.FileSystem;
+using Cosmos.Kernel.System.FileSystem.Fat;
+using Cosmos.Kernel.System.Storage;
 
 namespace GodOS.System
 {
     public static class ConsoleCommands
     {
+        // "text.txt" -> "/mnt/text.txt", "/mnt/dir/text.txt" zostaje bez zmian
+        private static string ResolvePath(string path)
+        {
+            path = path.Trim();
+            if (!path.StartsWith("/"))
+            {
+                path = Kernel.Path + path;
+            }
+            return path;
+        }
+
+        private static bool RequireMount()
+        {
+            if (!Kernel.Mounted)
+            {
+                WriteMessage.WriteError("Disk is not mounted! Use 'diskformat' first.");
+                return false;
+            }
+            return true;
+        }
+
         public static void RunCommand(string commands)
         {
             string[] words = commands.Split(' ');
             if (words.Length > 0)
             {
-
-
-
                 if (words[0] == "help")
                 {
                     Console.ForegroundColor = ConsoleColor.Gray;
@@ -36,22 +59,73 @@ namespace GodOS.System
                 }
                 else if (words[0] == "diskformat")
                 {
-                    if (Kernel.fs.Disks[0].Partitions.Count > 0)
+                    IBlockDevice? disk = null;
+                    foreach (IBlockDevice device in StorageManager.Devices)
                     {
-                        Kernel.fs.Disks[0].DeletePartition(0);
+                        if (!device.Name.StartsWith("cdrom"))
+                        {
+                            disk = device;
+                            break;
+                        }
                     }
-                    Kernel.fs.Disks[0].Clear();
-                    Kernel.fs.Disks[0].CreatePartition((int)(Kernel.fs.Disks[0].Size / (1024 * 1024)));
-                    Kernel.fs.Disks[0].FormatPartition(0, "FAT32", true);
+                    if (disk == null)
+                    {
+                        WriteMessage.WriteError("No writable disk found! Run with: cosmos run --disk disk.img");
+                        return;
+                    }
+
+                    // zwraca false, jesli nic nie jest zamontowane - ignorujemy
+                    VfsManager.TryUnmount(Kernel.MountPoint);
+                    Kernel.Mounted = false;
+
+                    // nowa tablica partycji + jedna partycja na caly dysk (z zapasem na koncu dla GPT)
+                    Gpt.Create(disk);
+                    ulong start = 2048;
+                    ulong count = disk.BlockCount - start - 2048;
+                    if (!PartitionManager.Create(disk, startSector: start, sectorCount: count,
+                                                 mbrSystemId: 0x0C, gptType: Gpt.BasicDataPartitionType))
+                    {
+                        WriteMessage.WriteError("Creating partition failed!");
+                        return;
+                    }
+                    StorageManager.RescanPartitions(disk);
+
+                    var partitions = StorageManager.GetPartitions(disk);
+                    if (partitions.Count == 0)
+                    {
+                        WriteMessage.WriteError("Partition not found after rescan!");
+                        return;
+                    }
+
+                    FatFormatOptions options = new()
+                    {
+                        Type = FatType.Fat32,
+                        VolumeLabel = "GODOS      ",
+                    };
+                    if (!VfsManager.TryFormat("fat", partitions[0], options))
+                    {
+                        WriteMessage.WriteError("Format failed!");
+                        return;
+                    }
+
                     WriteMessage.WriteOk("Success!");
                     WriteMessage.WriteWarning("GodOS will reboot in 5 seconds");
                     Thread.Sleep(5000);
-                    Cosmos.System.Power.Reboot();
+                    Sys.Power.Reboot();
                 }
                 else if (words[0] == "diskspace")
                 {
-                    long free = Kernel.fs.GetAvailableFreeSpace(Kernel.Path);
-                    WriteMessage.WriteInfo("Available disk space: " + free / 1024 + "KB");
+                    if (!RequireMount()) return;
+
+                    if (VfsManager.TryStatFs(Kernel.MountPoint, out VfsStatFs stats))
+                    {
+                        ulong free = stats.AvailableBlocks * stats.BlockSize;
+                        WriteMessage.WriteInfo("Available disk space: " + free / 1024 + "KB");
+                    }
+                    else
+                    {
+                        WriteMessage.WriteError("Cannot read disk space!");
+                    }
                 }
                 else if (words[0] == "info")
                 {
@@ -68,6 +142,8 @@ namespace GodOS.System
                 }
                 else if (words[0] == "dir")
                 {
+                    if (!RequireMount()) return;
+
                     var Directories = Directory.GetDirectories(Kernel.Path);
                     var Files = Directory.GetFiles(Kernel.Path);
 
@@ -88,28 +164,28 @@ namespace GodOS.System
                 }
                 else if (words[0] == "echo")
                 {
+                    if (!RequireMount()) return;
+
                     if (words.Length > 1)
                     {
-                        string wholestring = "";
+                        string wholestring = string.Join(" ", words, 1, words.Length - 1);
+                        int pathindex = wholestring.LastIndexOf('>');
+                        if (pathindex < 0)
+                        {
+                            WriteMessage.WriteError("Missing '>' ! Usage: echo {text}>{file}");
+                            return;
+                        }
 
-                        for (int i = 1; i < words.Length; i++)
+                        string text = wholestring.Substring(0, pathindex).TrimEnd();
+                        string fileName = wholestring.Substring(pathindex + 1).Trim();
+                        if (fileName.Length == 0)
                         {
-                            wholestring += words[i] + " ";
+                            WriteMessage.WriteError("No file name provided!");
+                            return;
                         }
-                        int pathindex = wholestring.LastIndexOf(">");
-                        string text = wholestring.Substring(0, pathindex);
-                        string path = wholestring.Substring(pathindex + 1);
-                        if (!path.Contains(@"\"))
-                        {
-                            path = Kernel.Path + path;
-                        }
-                        if (path.EndsWith(" "))
-                        {
-                            path = path.Substring(0, path.Length - 1);
-                        }
-                        var file_stream = File.Create(path);
-                        file_stream.Close();
-                        File.WriteAllText(path, text);
+
+                        // WriteAllText samo tworzy plik, File.Create nie jest potrzebne
+                        File.WriteAllText(ResolvePath(fileName), text);
                     }
                     else
                     {
@@ -118,17 +194,11 @@ namespace GodOS.System
                 }
                 else if (words[0] == "openfile")
                 {
+                    if (!RequireMount()) return;
+
                     if (words.Length > 1)
                     {
-                        string path = words[1];
-                        if (!path.Contains(@"\"))
-                        {
-                            path = Kernel.Path + path;
-                        }
-                        if (path.EndsWith(" "))
-                        {
-                            path = path.Substring(0, path.Length - 1);
-                        }
+                        string path = ResolvePath(words[1]);
                         if (File.Exists(path))
                         {
                             string text = File.ReadAllText(path);
@@ -147,16 +217,20 @@ namespace GodOS.System
                             WriteMessage.WriteError("File Doesn't exist!");
                         }
                     }
+                    else
+                    {
+                        WriteMessage.WriteError("No file name provided! (openfile file.txt)");
+                    }
                 }
                 else if (words[0] == "exit")
                 {
                     WriteMessage.WriteWarning("Are you sure you want to exit? (y/n)");
-                    string areusure = Console.ReadLine();
+                    string areusure = Console.ReadLine() ?? "";
                     if (areusure == "y")
                     {
                         WriteMessage.WriteWarning("GodOS will shutdown in 5 seconds");
                         Thread.Sleep(5000);
-                        Cosmos.System.Power.Shutdown();
+                        Sys.Power.Shutdown();
                     }
                     else if (areusure == "n")
                     {
@@ -166,9 +240,6 @@ namespace GodOS.System
                     {
                         WriteMessage.WriteError("Invalid input! (y/n)");
                     }
-
-
-
                 }
                 else
                 {

@@ -1,82 +1,49 @@
 ﻿using System;
 using System.Threading;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace GodOS.System
 {
     public static class WriteMessage
     {
+        private const int ConsoleWidth = 80;
+
         public static void BootMessage()
         {
             Console.ForegroundColor = ConsoleColor.Cyan;
 
-            int sleep_time = 50;
-
+            string[] frames = { "|", "/", "-", "\\" };
             for (int i = 0; i < 3; i++)
             {
-                Console.Write($"Booting GodOS {Kernel.Version}");
-                Console.Write(" | ");
-                Thread.Sleep(sleep_time);
-                Console.Clear();
-
-                Console.Write($"Booting GodOS {Kernel.Version}");
-                Console.Write(" / ");
-                Thread.Sleep(sleep_time);
-                Console.Clear();
-
-                Console.Write($"Booting GodOS {Kernel.Version}");
-                Console.Write(" - ");
-                Thread.Sleep(sleep_time);
-                Console.Clear();
-
-                Console.Write($"Booting GodOS {Kernel.Version}");
-                Console.Write(@" \ ");
-                Thread.Sleep(sleep_time);
-                Console.Clear();
+                foreach (string frame in frames)
+                {
+                    Console.Write($"Booting GodOS {Kernel.Version} {frame} ");
+                    Thread.Sleep(50);
+                    Console.Clear();
+                }
             }
             Thread.Sleep(1000);
 
             Console.WriteLine(Kernel.Ascii_Logo);
             Console.ForegroundColor = ConsoleColor.White;
         }
-        public static void WriteError(string error)
+
+        private static void Write(string tag, ConsoleColor color, string message)
         {
-            Console.ForegroundColor = ConsoleColor.Red;
-            Console.Write("[Error] ");
-            Console.ForegroundColor = ConsoleColor.White;
-            Console.WriteLine(error);
-            
-        }
-        public static void WriteWarning(string warning)
-        {
-            Console.ForegroundColor = ConsoleColor.Yellow;
-            Console.Write("[Warning] ");
-            Console.ForegroundColor = ConsoleColor.White;
-            Console.WriteLine(warning);
-        }
-        public static void WriteInfo(string info)
-        {
-            Console.ForegroundColor = ConsoleColor.Cyan;
-            Console.Write("[Info] ");
-            Console.ForegroundColor = ConsoleColor.White;
-            Console.WriteLine(info);
-        }
-        public static void WriteOk(string message)
-        {
-            Console.ForegroundColor = ConsoleColor.Green;
-            Console.Write("[Ok] ");
+            Console.ForegroundColor = color;
+            Console.Write($"[{tag}] ");
             Console.ForegroundColor = ConsoleColor.White;
             Console.WriteLine(message);
         }
+
+        public static void WriteError(string error) => Write("Error", ConsoleColor.Red, error);
+        public static void WriteWarning(string warning) => Write("Warning", ConsoleColor.Yellow, warning);
+        public static void WriteInfo(string info) => Write("Info", ConsoleColor.Cyan, info);
+        public static void WriteOk(string message) => Write("Ok", ConsoleColor.Green, message);
+
         public static string CenterText(string text)
         {
-            int consoleWidth = 90;
-            int padding = (consoleWidth - text.Length) / 2;
-            string centeredText = text.PadLeft(padding + text.Length).PadRight(consoleWidth);
-            return centeredText;
+            int padding = (ConsoleWidth - text.Length) / 2;
+            return text.PadLeft(padding + text.Length).PadRight(ConsoleWidth);
         }
     }
 }
