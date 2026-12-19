@@ -74,6 +74,16 @@ namespace GodOS.System
                         return;
                     }
 
+                    // >>> NOWE: potwierdzenie przed skasowaniem dysku <<<
+                    ulong sizeMb = disk.BlockCount * disk.BlockSize / (1024 * 1024);
+                    WriteMessage.WriteWarning($"This will ERASE {disk.Name} ({sizeMb} MB). Type the disk name to confirm:");
+                    if ((Console.ReadLine() ?? "") != disk.Name)
+                    {
+                        WriteMessage.WriteInfo("Canceled.");
+                        return;
+                    }
+                    // >>> KONIEC NOWEGO <<<
+
                     // zwraca false, jesli nic nie jest zamontowane - ignorujemy
                     VfsManager.TryUnmount(Kernel.MountPoint);
                     Kernel.Mounted = false;
@@ -239,6 +249,13 @@ namespace GodOS.System
                     else
                     {
                         WriteMessage.WriteError("Invalid input! (y/n)");
+                    }
+                }
+                else if (words[0] == "disks")
+                {
+                    foreach (IBlockDevice d in StorageManager.Devices)
+                    {
+                        WriteMessage.WriteInfo(d.Name + " - " + d.BlockCount * d.BlockSize / (1024 * 1024) + " MB");
                     }
                 }
                 else

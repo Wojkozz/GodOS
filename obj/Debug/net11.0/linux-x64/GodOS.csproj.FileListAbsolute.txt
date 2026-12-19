@@ -228,3 +228,4 @@ D:\Wojtek\Programowanie\C#\GodOS\obj\Debug\net11.0\linux-x64\refint\GodOS.dll
 D:\Wojtek\Programowanie\C#\GodOS\obj\Debug\net11.0\linux-x64\GodOS.pdb
 D:\Wojtek\Programowanie\C#\GodOS\obj\Debug\net11.0\linux-x64\GodOS.genruntimeconfig.cache
 D:\Wojtek\Programowanie\C#\GodOS\obj\Debug\net11.0\linux-x64\ref\GodOS.dll
+D:\Wojtek\Programowanie\C#\GodOS\obj\Debug\net11.0\linux-x64\GodOS.sourcelink.json

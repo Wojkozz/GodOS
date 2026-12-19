@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ObjectNodes>
-  <Metadata Name="__embedded_metadata" Length="164391" Hash="9767e3ca7eb6d7275365b9cf572aa585b489fb0f68190c600ed54d90198e7e93" />
+  <Metadata Name="__embedded_metadata" Length="164391" Hash="977bcefac4b2e98a3c2a690f17be02638c62e7df6ae0d4f69eb11e26cf924b13" />
   <ResourceData Name="__embedded_resourcedata" Length="17403" Hash="f588cdf02336ee3f561ab5cfc6a5615422030fbd7bb493a30add4a74377e1207" />
   <ResourceIndex Name="__embedded_resourceindex" Length="139" Hash="0f6cf6214996f9749e96d2c60867a2a552c34b49b10fa39674d3080aff8f1aec" />
   <TypeMetadataMap Name="__type_to_metadata_map" Length="7903" Hash="b302179e923e9b1fbea5c29d3f1dcb66c344c0ea75ffac24fae77f2f5719ef04" />
@@ -29,8 +29,8 @@
   <StackTraceDocuments Name="__stacktrace_documents" Length="0" Hash="e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855" />
   <StackTraceMethodMapping Name="_stacktrace_methodRVA_to_token_mapping" Length="56695" Hash="bd3eddec01b0f247876e37d689ab97745912e9823cabca16fcc6d730fb57dee5" />
   <ArrayOfEmbeddedData Name="__ThreadStaticRegion" Length="120" Hash="6edd9f6f9cc92cded36e6c4a580933f9c9f1b90562b46903b806f21902a1a54f" />
-  <InterfaceDispatchCellInfoSection Name="__InterfaceDispatchCellInfoSection_Start" Length="817" Hash="d6bbd2da7105b2a62c1e228060edb9b567bf9fd38d302d4d5ccca1f15155f882" />
-  <InterfaceDispatchCellSection Name="__InterfaceDispatchCellSection_Start" Length="5312" Hash="b75d6780f53fcb9ba7e39215119343b111c795fee37f70377115dd0fa14918bb" />
+  <InterfaceDispatchCellInfoSection Name="__InterfaceDispatchCellInfoSection_Start" Length="815" Hash="cad8131c606185d1e7fb8fc984ab1713664bfc9789bda46409247f77b84729ef" />
+  <InterfaceDispatchCellSection Name="__InterfaceDispatchCellSection_Start" Length="5328" Hash="e91cd4549f79e30257a982833be61fda21d7f2c94ea2fa361a2e305d00f451b6" />
   <GvmDispatchCellInfoSection Name="__GvmDispatchCellInfoSection_Start" Length="0" Hash="e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855" />
   <GvmDispatchCellSection Name="__GvmDispatchCellSection_Start" Length="0" Hash="e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855" />
   <ExternalReferencesTable Name="__external_CommonFixupsTable_references" Length="4896" Hash="c7e363455f4f22e2d4302f77d770edca28f99ecd8a94f31d4b7ec29eb6314dcf" />
@@ -228,7 +228,7 @@
   <UnboxingStub Name="unbox_S_P_CoreLib_System_Collections_Generic_List_1_Enumerator&lt;UInt32&gt;__MoveNext" Length="9" Hash="3824fd57e67dd4fd113129165d5440aaf7d249eafb14b464f92f15a29878014f" />
   <UnboxingStub Name="unbox_S_P_CoreLib_System_Collections_Generic_List_1_Enumerator&lt;UInt32&gt;__get_Current" Length="9" Hash="3824fd57e67dd4fd113129165d5440aaf7d249eafb14b464f92f15a29878014f" />
   <UnboxingStub Name="unbox_S_P_CoreLib_System_Runtime_CompilerServices_GenericCache_2_Entry&lt;S_P_CoreLib_System_Runtime_CachedInterfaceDispatch_Key__IntPtr&gt;____GetFieldHelper" Length="9" Hash="3824fd57e67dd4fd113129165d5440aaf7d249eafb14b464f92f15a29878014f" />
-  <ArrayOfFrozenObjects Name="__FrozenSegmentStart" Length="202240" Hash="b46f5c1b62aae4c4f364a46e22db97f485edc52e2d892402870882a3e15cbd25" />
+  <ArrayOfFrozenObjects Name="__FrozenSegmentStart" Length="202528" Hash="c45580495ae9e0a5b871bb930d9445f921f1cac0224184ee02b4412294e1a07a" />
   <MethodGenericDictionary Name="__GenericDict_S_P_CoreLib_System_Array__IndexOfImpl&lt;Cosmos_Kernel_Core_Cosmos_Kernel_Core_Scheduler_SchedulerThread&gt;" Length="24" Hash="8d01f5b2c9590fdaf323dc1c19dab50a0a3a87e9a47420b2d841da807c6c820f" />
   <MethodGenericDictionary Name="__GenericDict_S_P_CoreLib_System_Array__IndexOf_4&lt;Cosmos_Kernel_Core_Cosmos_Kernel_Core_Scheduler_SchedulerThread&gt;" Length="48" Hash="e41405cd585c5e604d8efea4fbf5b7e030947b7514802c0459c81422cffb89a7" />
   <MethodGenericDictionary Name="__GenericDict_S_P_CoreLib_Internal_IntrinsicSupport_EqualityComparerHelpers__GetComparerForReferenceTypesOnly&lt;Cosmos_Kernel_Core_Cosmos_Kernel_Core_Scheduler_SchedulerThread&gt;" Length="16" Hash="2c603927d96c2c9de8dc3641f12f107510787732282648f1b341f728df691095" />
@@ -4416,7 +4416,7 @@
   <MethodExceptionHandlingInfo Name="__ehinfo_Cosmos_Kernel_System_Cosmos_Kernel_System_FileSystem_VfsManager__DetachMounts" Length="6" Hash="fb5876289922f6dd0f58f45f7971c6396fbe0d10a8a7bdf7f541a91f3aae58ae" />
   <MethodExceptionHandlingInfo Name="__ehinfo_GodOS_GodOS_Kernel__BeforeRun" Length="10" Hash="ae69e4c04764a41de330ea9d4bcd3771acf18a98b4e11c6bb1583e588d905f8b" />
   <MethodExceptionHandlingInfo Name="__ehinfo_GodOS_GodOS_Kernel__Run" Length="8" Hash="26421cdc049e54e5e2c1cd31edb5e09140446d4a9491980a5218e3733f2b544f" />
-  <MethodExceptionHandlingInfo Name="__ehinfo_GodOS_GodOS_System_ConsoleCommands__RunCommand" Length="7" Hash="744c802ea6b3722ef6dfc002f9d0d56b8321afab4a700443b002713062de796c" />
+  <MethodExceptionHandlingInfo Name="__ehinfo_GodOS_GodOS_System_ConsoleCommands__RunCommand" Length="13" Hash="0b239e906f3f1d85ee2d3c1f79607b0abf614a907c673cb941adfd1792284ca2" />
   <MethodExceptionHandlingInfo Name="__ehinfo_System_Console_System_Console__get_InputEncoding" Length="6" Hash="2eebbed470419adf72a676b012fe4a295453cde6e196fd7b63761c9349eb878e" />
   <MethodExceptionHandlingInfo Name="__ehinfo_System_Console_System_Console__get_OutputEncoding" Length="6" Hash="2eebbed470419adf72a676b012fe4a295453cde6e196fd7b63761c9349eb878e" />
   <MethodExceptionHandlingInfo Name="__ehinfo_System_Console_System_Console___get_In_g__EnsureInitialized_14_0" Length="6" Hash="33ac4fe3abd508083d0b23b1fb99681c27a366cecc5dd09abcd2ae04bfcac3cb" />
@@ -7175,7 +7175,7 @@
   <MethodReadOnlyData Name="__readonlydata_Cosmos_Kernel_System_Cosmos_Kernel_System_FileSystem_Fat_FatTable__IsBadCluster" Length="12" Hash="d20edc07a70286542754269ccddb0b63daac1b1b802c1495e6c6209a0eefaf12" />
   <MethodReadOnlyData Name="__readonlydata_Cosmos_Kernel_System_Cosmos_Kernel_System_FileSystem_Fat_FatTable__EndOfChainMarker" Length="12" Hash="ed41c4c7a46bc21d91f22a2399fa84cd59d147c6f060ed51a3db0b9a7bf019bc" />
   <MethodReadOnlyData Name="__readonlydata_Cosmos_Kernel_System_Cosmos_Kernel_System_Audio_KitAudioConsumer__OnPublished" Length="32" Hash="0e8db5f1b16266ab9af5d08c7a6acef819d935e8d66524769cc93a72ef7c6e22" />
-  <MethodReadOnlyData Name="__readonlydata_GodOS_GodOS_System_ConsoleCommands__RunCommand" Length="80" Hash="375b8ca3136067183c3fffaafc40e92051b1178eb59ea3a18f9fb290822ab7a1" />
+  <MethodReadOnlyData Name="__readonlydata_GodOS_GodOS_System_ConsoleCommands__RunCommand" Length="112" Hash="947b834e4d0e8ca8ae19e74a3ce3e874fa99981df9cdef291508d609f3404287" />
   <MethodReadOnlyData Name="__readonlydata_GodOS_GodOS_System_WriteMessage__BootMessage" Length="16" Hash="f4028226cd07a6c726797e5e7e8d98c49b86439a88a21654a312df148dd117b4" />
   <MethodReadOnlyData Name="__readonlydata_System_Console_System_TerminalFormatStrings__GetTitle" Length="16" Hash="e65904b78128a519f03c926dab950632b0af531375fe452f46ea2b2b55bf813f" />
   <MethodReadOnlyData Name="__readonlydata_S_P_CoreLib_Microsoft_Win32_SafeHandles_SafeFileHandle__PreOpenConfigurationFromOptions" Length="36" Hash="0fe37f64af4ee095e48cf562a4c15cce3af3e188e6f987b56da432a4f688d747" />
@@ -12244,8 +12244,8 @@
   <GCInfo Name="GodOS_GodOS_System_ConsoleCommands__ResolvePath" Length="7" Hash="9d9f46e6e07e17b0d80275fb17ffdefb46babf1e341f4df181a1b0ff21838364" />
   <MethodCode Name="GodOS_GodOS_System_ConsoleCommands__RequireMount" Length="48" Hash="3bf5a324c9b8abf9b2c9a6f4e72e38ab435ed3a0643629e92cc644b657a64dbe" />
   <GCInfo Name="GodOS_GodOS_System_ConsoleCommands__RequireMount" Length="3" Hash="1e6ccd5682280da3041262b94d3856db6893342fa37ca9b80ef032bc6dc088c0" />
-  <MethodCode Name="GodOS_GodOS_System_ConsoleCommands__RunCommand" Length="2843" Hash="350cb6bacd589f089dc054ed07b2bb42db42c3365e9d3d85956b0dc031d7f41b" />
-  <GCInfo Name="GodOS_GodOS_System_ConsoleCommands__RunCommand" Length="591" Hash="103e4659fa7e7a69cce1aa6d53ccf5fb359ebe855e7dbefc2be8738335322d25" />
+  <MethodCode Name="GodOS_GodOS_System_ConsoleCommands__RunCommand" Length="3772" Hash="2d7287ba61df8724062b147c60b65a4746cef03a1d1e07394b898f5cda5e6d11" />
+  <GCInfo Name="GodOS_GodOS_System_ConsoleCommands__RunCommand" Length="803" Hash="fb4d4a6cd7c8e7630c27bad6b5b89b9b0bf09933e5ddb92d6383c7c0cb147db0" />
   <MethodCode Name="GodOS_GodOS_System_WriteMessage__BootMessage" Length="772" Hash="7b3e8b35b2a135f2f722837bc03228fec78dd8d7d067cd4c8fde6114eebbc606" />
   <GCInfo Name="GodOS_GodOS_System_WriteMessage__BootMessage" Length="119" Hash="b8cca2f5e0e501c1f036c5c41317e245474b8c5fad70d9a31ae0cbd033adea1d" />
   <MethodCode Name="GodOS_GodOS_System_WriteMessage__Write" Length="109" Hash="94467033c4a0ac2d05c322879399c80d48e0ef222bc6150d541543fea109956c" />
