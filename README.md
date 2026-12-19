@@ -3,7 +3,7 @@
 A simple operating system with a text console, written in C# on [Cosmos Gen3](https://cosmosos.github.io).
 It can mount a disk with a FAT32 file system and supports basic file operations.
 
-Polish version: [README.md](README.md)
+Polish version: [READMEPL.pl.md](READMEPL.pl.md)
 
 ```
   /$$$$$$                  /$$  /$$$$$$   /$$$$$$
