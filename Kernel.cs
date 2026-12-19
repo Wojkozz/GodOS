@@ -15,7 +15,7 @@ namespace GodOS
         int consoleWidth = 80;
         int consoleHeight = 80;
         public static string Ascii_Logo = "  /$$$$$$                  /$$  /$$$$$$   /$$$$$$ \r\n /$$__  $$                | $$ /$$__  $$ /$$__  $$\r\n| $$  \\__/  /$$$$$$   /$$$$$$$| $$  \\ $$| $$  \\__/\r\n| $$ /$$$$ /$$__  $$ /$$__  $$| $$  | $$|  $$$$$$ \r\n| $$|_  $$| $$  \\ $$| $$  | $$| $$  | $$ \\____  $$\r\n| $$  \\ $$| $$  | $$| $$  | $$| $$  | $$ /$$  \\ $$\r\n|  $$$$$$/|  $$$$$$/|  $$$$$$$|  $$$$$$/|  $$$$$$/\r\n \\______/  \\______/  \\_______/ \\______/  \\______/ \r\n                                                  \r\n                                                  \r\n                                                  ";
-        public static string Version = "0.0.3";
+        public static string Version = "0.0.3-2";
 
         // Gen3 uzywa sciezek w stylu Unix zamiast "0:\"
         public const string MountPoint = "/mnt";
